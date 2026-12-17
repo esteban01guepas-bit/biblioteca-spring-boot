@@ -57,6 +57,19 @@ public class MaterialBibliotecaService {
     return repository.save(libro);
     }
 
+    public MaterialBiblioteca actualizarLibro(Long id, LibroDTO dto) {
+
+    Libro libro = (Libro) repository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Libro no encontrado"));
+
+    libro.setTitulo(dto.getTitulo());
+    libro.setAutor(dto.getAutor());
+    libro.setIsbn(dto.getIsbn());
+    libro.setNumeroPaginas(dto.getNumeroPaginas());
+
+    return repository.save(libro);
+    }
+
     public MaterialBiblioteca guardarRevista(RevistaDTO dto) {
     Revista revista = new Revista(
             null,
@@ -67,5 +80,18 @@ public class MaterialBibliotecaService {
     );
 
     return repository.save(revista);
-}
+    }
+
+    public MaterialBiblioteca actualizarRevista(Long id, RevistaDTO dto) {
+
+    Revista revista = (Revista) repository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Revista no encontrada"));
+
+    revista.setTitulo(dto.getTitulo());
+    revista.setAutor(dto.getAutor());
+    revista.setNumeroEdicion(dto.getNumeroEdicion());
+    revista.setPeriodicidad(dto.getPeriodicidad());
+
+    return repository.save(revista);
+    }
 }

@@ -39,3 +39,7 @@ application-local.properties
 
 # Archivos con credenciales
 **/application.properties
+
+# Configuración local de Postman
+.postman/
+postman/

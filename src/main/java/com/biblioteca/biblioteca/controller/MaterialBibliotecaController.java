@@ -62,12 +62,28 @@ public class MaterialBibliotecaController {
     }
 
     @PostMapping("/libros")
-public ResponseEntity<MaterialBiblioteca> guardarLibro(
+    public ResponseEntity<MaterialBiblioteca> guardarLibro(
         @Valid @RequestBody LibroDTO dto) {
 
     return ResponseEntity
             .status(201)
             .body(service.guardarLibro(dto));
+    }
+
+    @PutMapping("/libros/{id}")
+    public ResponseEntity<MaterialBiblioteca> actualizarLibro(
+        @PathVariable Long id,
+        @Valid @RequestBody LibroDTO dto) {
+
+    return ResponseEntity.ok(service.actualizarLibro(id, dto));
+    }
+
+    @PutMapping("/revistas/{id}")
+    public ResponseEntity<MaterialBiblioteca> actualizarRevista(
+        @PathVariable Long id,
+        @Valid @RequestBody RevistaDTO dto) {
+
+    return ResponseEntity.ok(service.actualizarRevista(id, dto));
     }
 
     @PostMapping("/revistas")
